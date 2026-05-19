@@ -1,0 +1,36 @@
+name: MemoryKeyboard
+options:
+  bundleIdPrefix: com.memorykeys
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "15"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_IDENTITY: ""
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGNING_ALLOWED: "NO"
+
+targets:
+  MemoryKeyboard:
+    type: application
+    platform: iOS
+    sources:
+      - path: MemoryKeyboard
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.memorykeys.MemoryKeyboard
+        INFOPLIST_FILE: MemoryKeyboard/Info.plist
+    dependencies:
+      - target: MemoryKeyboardExtension
+
+  MemoryKeyboardExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: MemoryKeyboardExtension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.memorykeys.MemoryKeyboard.Keyboard
+        INFOPLIST_FILE: MemoryKeyboardExtension/Info.plist
